@@ -1,4 +1,15 @@
 (() => {
+  // YouTube music videos block bare IPv4 origins (e.g. 192.168.x.x) with Error 150.
+  // Automatically redirect non-loopback IPv4 addresses to their *.sslip.io domain!
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(window.location.hostname) && window.location.hostname !== "127.0.0.1") {
+    const dashed = window.location.hostname.replace(/\./g, "-");
+    const portPart = window.location.port ? `:${window.location.port}` : "";
+    window.location.replace(
+      `${window.location.protocol}//${dashed}.sslip.io${portPart}${window.location.pathname}${window.location.search}`
+    );
+    return;
+  }
+
   const SONGS = window.ANIME_SONGS || [];
   const LYRICS = window.ANIME_LYRICS || [];
   const SONG_BY_ID = new Map(SONGS.map((s) => [s.id, s]));
@@ -31,7 +42,12 @@
     mutedForAd: false,
     adWatchTimer: null,
     pendingVideoId: null,
+    replacingBroken: false,
     brokenIds: new Set(),
+    seenByMode: {
+      normal: new Set(JSON.parse(sessionStorage.getItem("anime_quiz_seen_normal") || "[]")),
+      lyrics: new Set(JSON.parse(sessionStorage.getItem("anime_quiz_seen_lyrics") || "[]")),
+    },
     bestScore: Number(localStorage.getItem("anime_quiz_best_score") || 0),
   };
 
@@ -301,7 +317,8 @@
         },
         onError: (event) => {
           const cur = state.queue[state.currentIndex];
-          if (!cur || state.roundEnded) return;
+          if (!cur || state.roundEnded || state.replacingBroken) return;
+          state.replacingBroken = true;
           state.brokenIds.add(cur.id);
           showToast(`재생 제한 영상(코드 ${event.data})이라 다른 곡으로 교체합니다.`);
           replaceBrokenSong();
@@ -426,8 +443,11 @@
     }
     if (replacement) {
       state.queue[state.currentIndex] = replacement;
+      state.replacingBroken = false;
+      markSongSeen(replacement);
       loadCurrentSong();
     } else {
+      state.replacingBroken = false;
       // No reserve left, skip to next
       state.queue.splice(state.currentIndex, 1);
       state.totalRounds = state.queue.length;
@@ -439,12 +459,46 @@
     }
   }
 
+  function markSongSeen(song) {
+    if (!song) return;
+    const bucket = state.mode === "lyrics" ? "lyrics" : "normal";
+    state.seenByMode[bucket].add(song.id);
+    try {
+      sessionStorage.setItem(`anime_quiz_seen_${bucket}`, JSON.stringify([...state.seenByMode[bucket]]));
+    } catch (_) {}
+  }
+
+  function buildNonRepeatingPool(sourceList) {
+    // 1. Deduplicate by (anime + song) key
+    const uniqueMap = new Map();
+    for (const s of sourceList) {
+      if (state.brokenIds.has(s.id)) continue;
+      const key = `${s.anime.trim().toLowerCase()}::${s.song.trim().toLowerCase()}`;
+      if (!uniqueMap.has(key)) uniqueMap.set(key, s);
+    }
+    const uniqueList = [...uniqueMap.values()];
+
+    // 2. Prioritize songs not yet played in this session
+    const bucket = state.mode === "lyrics" ? "lyrics" : "normal";
+    const seen = state.seenByMode[bucket];
+    const unseen = shuffle(uniqueList.filter((s) => !seen.has(s.id)));
+    const alreadySeen = shuffle(uniqueList.filter((s) => seen.has(s.id)));
+
+    const desiredCount = state.count === "all" ? uniqueList.length : Math.min(state.count, uniqueList.length);
+    if (unseen.length < desiredCount) {
+      // Reset seen history once we've cycled through almost the entire playlist, keeping current unseen first
+      seen.clear();
+      try {
+        sessionStorage.removeItem(`anime_quiz_seen_${bucket}`);
+      } catch (_) {}
+    }
+    return [...unseen, ...alreadySeen];
+  }
+
   // ---------- Game Flow ----------
   function startGame(customList = null) {
     const sourceList = state.mode === "lyrics" ? LYRIC_SONGS : SONGS;
-    const pool = customList
-      ? shuffle(customList)
-      : shuffle(sourceList.filter((s) => !state.brokenIds.has(s.id)));
+    const pool = customList ? shuffle(customList) : buildNonRepeatingPool(sourceList);
 
     const desired = customList
       ? pool.length
@@ -514,7 +568,9 @@
     }
 
     state.roundEnded = false;
+    state.replacingBroken = false;
     state.hintsUsed = 0;
+    markSongSeen(song);
 
     // HUD
     roundLabel.textContent = `${state.currentIndex + 1} / ${state.totalRounds}`;
