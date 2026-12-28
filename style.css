@@ -551,6 +551,7 @@ body {
 }
 
 .vinyl-disc {
+  position: relative;
   width: 112px;
   height: 112px;
   border-radius: 50%;
@@ -565,6 +566,21 @@ body {
   display: grid;
   place-items: center;
   box-shadow: 0 0 36px rgba(124, 92, 255, 0.35);
+}
+
+.ad-loader-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 3px solid rgba(34, 211, 238, 0.18);
+  border-top-color: var(--cyan);
+  animation: spin 0.9s linear infinite;
+  pointer-events: none;
+}
+
+.player-status.loading-ad {
+  color: var(--cyan);
+  font-weight: 700;
 }
 
 .vinyl-disc.spinning {
