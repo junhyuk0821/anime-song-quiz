@@ -2004,30 +2004,6 @@ window.ANIME_SONGS = [
   },
   {
     "index": 86,
-    "id": "2PQooRUM3KU",
-    "anime": "죠죠의 기묘한 모험 4부 다이아몬드는 부서지지 않는다",
-    "song": "Great Days",
-    "artist": "아오키 카렌 & 하세가와 다이스케",
-    "tag": "OP3",
-    "rawTitle": "🔥주고받는 용기가 낳는 찬가 : Kanno Yugo - Great Days |가사/해석/𝕝𝕪𝕣𝕚𝕔𝕤|",
-    "animeAliases": [
-      "죠죠의 기묘한 모험 4부 다이아몬드는 부서지지 않는다",
-      "죠죠의 기묘한 모험",
-      "죠죠",
-      "죠죠 4부",
-      "다이아몬드는 부서지지 않는다",
-      "JoJo",
-      "Diamond is Unbreakable",
-      "ジョジョの奇妙な冒険"
-    ],
-    "songAliases": [
-      "Great Days",
-      "그레이트 데이즈",
-      "그레이트데이즈"
-    ]
-  },
-  {
-    "index": 87,
     "id": "Vp6STUQW0O0",
     "anime": "푸니르는 귀여운 슬라임",
     "song": "Brun-Brun",
@@ -2049,7 +2025,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 88,
+    "index": 87,
     "id": "Ep8VYXOUpYE",
     "anime": "푸니르는 귀여운 슬라임",
     "song": "쇼 (唱 / Show)",
@@ -2072,7 +2048,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 89,
+    "index": 88,
     "id": "jeh7ZKsWOIE",
     "anime": "푸니르는 귀여운 슬라임",
     "song": "규무! (ぎゅむ！)",
@@ -2094,7 +2070,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 90,
+    "index": 89,
     "id": "UOfNZfG6SS4",
     "anime": "블리치",
     "song": "Last Moment",
@@ -2114,7 +2090,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 91,
+    "index": 90,
     "id": "PtA879q09P4",
     "anime": "기동전사 건담 섬광의 하사웨이",
     "song": "섬광 (閃光 / Senkou)",
@@ -2140,7 +2116,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 92,
+    "index": 91,
     "id": "p2wIPUQu4JQ",
     "anime": "아르슬란 전기",
     "song": "라피스 라줄리 (ラピスラズリ)",
@@ -2163,7 +2139,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 93,
+    "index": 92,
     "id": "5PTrZp5JJjk",
     "anime": "정령사의 검무",
     "song": "공명의 True Force (共鳴のTrue Force)",
@@ -2186,7 +2162,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 94,
+    "index": 93,
     "id": "peJg9IxA87o",
     "anime": "C³ -시큐브-",
     "song": "Endless Story",
@@ -2208,7 +2184,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 95,
+    "index": 94,
     "id": "LAUF7t4xY98",
     "anime": "가브릴 드롭아웃",
     "song": "할렐루야☆에사임 (ハレルヤ☆エッサイム)",
@@ -2230,7 +2206,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 96,
+    "index": 95,
     "id": "-tN87MVgDZM",
     "anime": "케이온! (K-ON!)",
     "song": "Cagayake! GIRLS",
@@ -2255,7 +2231,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 97,
+    "index": 96,
     "id": "XPOIe6WdhPQ",
     "anime": "오버로드 III (3기)",
     "song": "VORACITY",
@@ -2276,7 +2252,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 98,
+    "index": 97,
     "id": "wXiCbXD42AI",
     "anime": "야마다와 7명의 마녀",
     "song": "입맞춤 다이아몬드 (くちづけDiamond)",
@@ -2300,7 +2276,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 99,
+    "index": 98,
     "id": "8EiX4LkUPaU",
     "anime": "작안의 샤나 II (2기)",
     "song": "JOINT",
@@ -2321,7 +2297,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 100,
+    "index": 99,
     "id": "wnX5s0hiUhY",
     "anime": "클라나드 애프터 스토리",
     "song": "시간을 새기는 노래 (時を刻む唄)",
@@ -2345,7 +2321,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 101,
+    "index": 100,
     "id": "N3ewWiKKTrY",
     "anime": "톱을 노려라 2! 다이버스터",
     "song": "Groovin' Magic",
@@ -2369,7 +2345,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 102,
+    "index": 101,
     "id": "DVt13wPJqmw",
     "anime": "에로망가 선생",
     "song": "혼잣말 (ヒトリゴト)",
@@ -2391,7 +2367,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 103,
+    "index": 102,
     "id": "G5EY_tfaQmw",
     "anime": "일곱 개의 대죄: 계명의 부활 (2기)",
     "song": "비가 내리기에 무지개가 뜬다 (雨が降るから虹が出る)",
@@ -2418,7 +2394,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 104,
+    "index": 103,
     "id": "q96DoVwqNng",
     "anime": "괴롭히지 말아요, 나가토로 양",
     "song": "EASY LOVE",
@@ -2441,7 +2417,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 105,
+    "index": 104,
     "id": "v2tmzEuVEz8",
     "anime": "소드 아트 온라인 앨리시제이션",
     "song": "ADAMAS",
@@ -2465,7 +2441,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 106,
+    "index": 105,
     "id": "R_pxgZV1JAA",
     "anime": "오늘부터 신령님",
     "song": "신령님, 시작했습니다 (神様はじめました)",
@@ -2488,7 +2464,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 107,
+    "index": 106,
     "id": "AWaIaIwTY9A",
     "anime": "카구야 님은 고백받고 싶어? (2기)",
     "song": "DADDY! DADDY! DO!",
@@ -2513,7 +2489,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 108,
+    "index": 107,
     "id": "inANKQ230EI",
     "anime": "티어문 제국 이야기",
     "song": "해피 엔드 프린세스 (ハッピーエンドプリンセス)",
@@ -2536,7 +2512,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 109,
+    "index": 108,
     "id": "11Ti6VxcXC4",
     "anime": "클라나드 애프터 스토리",
     "song": "작은 손바닥 (小さなてのひら)",
@@ -2560,7 +2536,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 110,
+    "index": 109,
     "id": "955FLiGKdj0",
     "anime": "마요치키!",
     "song": "Be Starters!",
@@ -2581,7 +2557,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 111,
+    "index": 110,
     "id": "sZ1XgYYjqJU",
     "anime": "공주님 \"고문\"의 시간입니다",
     "song": "거꾸로 가는 매직 (まっさかさマジック!)",
@@ -2606,7 +2582,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 112,
+    "index": 111,
     "id": "wPZ4Nz-WxyI",
     "anime": "블렌드 S",
     "song": "보나페티♡S (ぼなぺてぃーと♡S)",
@@ -2629,7 +2605,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 113,
+    "index": 112,
     "id": "aR4jQeQvuHE",
     "anime": "제로의 사역마 F (4기)",
     "song": "키스해↑주지 않아↓ (キスシテ↑アゲナイ↓)",
@@ -2656,7 +2632,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 114,
+    "index": 113,
     "id": "vwCrngG1Fd0",
     "anime": "오타쿠에게 사랑은 어려워",
     "song": "픽션 (フィクション)",
@@ -2678,7 +2654,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 115,
+    "index": 114,
     "id": "_v_Voe5KD1M",
     "anime": "나만이 없는 거리",
     "song": "Re:Re:",
@@ -2700,7 +2676,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 116,
+    "index": 115,
     "id": "4URt5ozgjgQ",
     "anime": "DARKER THAN BLACK -유성의 제미니- (2기)",
     "song": "달빛의 이정표 (ツキアカリのミチシルベ)",
@@ -2725,7 +2701,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 117,
+    "index": 116,
     "id": "AIN13agbiCk",
     "anime": "바이올렛 에버가든",
     "song": "Sincerely",
@@ -2746,7 +2722,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 118,
+    "index": 117,
     "id": "se4VTu6SK4E",
     "anime": "알바 뛰는 마왕님!",
     "song": "ZERO!!",
@@ -2769,7 +2745,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 119,
+    "index": 118,
     "id": "aIdtgWpoYI4",
     "anime": "역시 내 청춘 러브코메디는 잘못됐다. 속 (2기)",
     "song": "봄을 닮은 것 (春擬き / 하루모도키)",
@@ -2796,7 +2772,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 120,
+    "index": 119,
     "id": "1BfIfMk3u0g",
     "anime": "란포 기담 Game of Laplace",
     "song": "초승달 (ミカヅキ)",
@@ -2820,7 +2796,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 121,
+    "index": 120,
     "id": "7CQPvJqea-M",
     "anime": "이과가 사랑에 빠졌기에 증명해보았다 r=1-sinθ (2기)",
     "song": "비빗토 러브 (ビビっとラブ)",
@@ -2845,7 +2821,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 122,
+    "index": 121,
     "id": "fE9trKOuT3Q",
     "anime": "무직전생 II ~이세계에 갔으면 최선을 다한다~",
     "song": "spiral",
@@ -2867,7 +2843,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 123,
+    "index": 122,
     "id": "-Jget2NBi30",
     "anime": "덤벨 몇 킬로까지 들 수 있어?",
     "song": "부탁해 머슬 (お願いマッスル)",
@@ -2891,7 +2867,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 124,
+    "index": 123,
     "id": "AqsVhFpl9Ck",
     "anime": "제로의 사역마 ~삼미희의 윤무~ (3기)",
     "song": "미안해♪ (ゴメンネ♪)",
@@ -2916,7 +2892,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 125,
+    "index": 124,
     "id": "yGqhuP4SMaE",
     "anime": "그랑블루",
     "song": "Grand Blue",
@@ -2937,7 +2913,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 126,
+    "index": 125,
     "id": "Lcb7Za77lfw",
     "anime": "기어와라! 냐루코 양 W (2기)",
     "song": "사랑은 혼돈의 노예 (恋は渾沌の隷也)",
@@ -2963,7 +2939,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 127,
+    "index": 126,
     "id": "haQkuBQaW6g",
     "anime": "쓰리몬 (미츠도모에)",
     "song": "셋 세고 대집합! (みっつ数えて大集合!)",
@@ -2987,7 +2963,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 128,
+    "index": 127,
     "id": "oTDUe6RefBQ",
     "anime": "내 뇌 속의 선택지가 학원 러브 코미디를 전력으로 방해하고 있다",
     "song": "S·M·L☆",
@@ -3011,7 +2987,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 129,
+    "index": 128,
     "id": "REk6dUzp0WQ",
     "anime": "나는 친구가 적다",
     "song": "유감계 이웃사촌부★★☆ (残念系隣人部★★☆)",
@@ -3034,7 +3010,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 130,
+    "index": 129,
     "id": "HkQ_mzbC_WY",
     "anime": "듀라라라!!",
     "song": "컴플리케이션 (コンプリケイション)",
@@ -3056,7 +3032,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 131,
+    "index": 130,
     "id": "sUu6nnzmkew",
     "anime": "늑대와 향신료",
     "song": "여행의 도중 (旅の途中)",
@@ -3079,7 +3055,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 132,
+    "index": 131,
     "id": "dbyNhapEBe8",
     "anime": "노기자카 하루카의 비밀",
     "song": "망설임 비터 튠 (とまどいビターチューン)",
@@ -3101,7 +3077,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 133,
+    "index": 132,
     "id": "z4eS1TS0J2Y",
     "anime": "식령 -제로-",
     "song": "Paradise Lost",
@@ -3124,7 +3100,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 134,
+    "index": 133,
     "id": "X2aNITSFMD0",
     "anime": "NHK에 어서 오세요!",
     "song": "답답한 세계의 위에서 (もどかしい世界の上で)",
@@ -3148,7 +3124,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 135,
+    "index": 134,
     "id": "VLPPz56GBlg",
     "anime": "스쿨 럼블",
     "song": "스크램블 (スクランブル)",
@@ -3170,7 +3146,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 136,
+    "index": 135,
     "id": "4x7tKIiXrvk",
     "anime": "변변찮은 마술강사와 금기교전",
     "song": "Blow out",
@@ -3192,7 +3168,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 137,
+    "index": 136,
     "id": "rHpzTO_P9xw",
     "anime": "Fate/kaleid liner 프리즈마☆이리야 츠바이 헤르츠!",
     "song": "원더 스텔라 (ワンダーステラ)",
@@ -3218,7 +3194,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 138,
+    "index": 137,
     "id": "hU8u0BvMzVs",
     "anime": "기교소녀는 상처받지 않아",
     "song": "돌아라! 설월화 (回レ! 雪月花)",
@@ -3242,7 +3218,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 139,
+    "index": 138,
     "id": "zrUCucBlK_Q",
     "anime": "미확인으로 진행형",
     "song": "망설임 레시피 (とまどい→レシピ)",
@@ -3266,7 +3242,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 140,
+    "index": 139,
     "id": "OIsbCMu61ac",
     "anime": "유루유리",
     "song": "유리유라라라라 유루유리 대사건 (ゆりゆららららゆるゆり大事件)",
@@ -3288,7 +3264,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 141,
+    "index": 140,
     "id": "OSZUpGFvLRc",
     "anime": "작안의 샤나",
     "song": "비색의 하늘 (緋色の空)",
@@ -3310,7 +3286,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 142,
+    "index": 141,
     "id": "iEBAmO7RXEw",
     "anime": "마법소녀 리리컬 나노하 A's",
     "song": "ETERNAL BLAZE",
@@ -3333,7 +3309,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 143,
+    "index": 142,
     "id": "0me_7B2rRIE",
     "anime": "유루캠△",
     "song": "SHINY DAYS",
@@ -3354,7 +3330,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 144,
+    "index": 143,
     "id": "pdCm6dqLchg",
     "anime": "바보와 시험과 소환수",
     "song": "Perfect-area complete!",
@@ -3376,7 +3352,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 145,
+    "index": 144,
     "id": "qM9Bwj0X6V0",
     "anime": "이과가 사랑에 빠졌기에 증명해보았다",
     "song": "PARADOX",
@@ -3398,7 +3374,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 146,
+    "index": 145,
     "id": "BbI8-NiwO5A",
     "anime": "러키☆스타",
     "song": "가져가! 세일러복 (もってけ! セーラーふく)",
@@ -3423,7 +3399,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 147,
+    "index": 146,
     "id": "7mZlRSAUSsU",
     "anime": "AIR (에어)",
     "song": "새의 시 (鳥の詩)",
@@ -3446,7 +3422,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 148,
+    "index": 147,
     "id": "QkksQoqMakQ",
     "anime": "혈계전선",
     "song": "슈가송과 비터스텝 (シュガーソングとビターステップ)",
@@ -3469,7 +3445,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 149,
+    "index": 148,
     "id": "rDje6TS9FSY",
     "anime": "제로의 사역마 ~쌍월의 기사~ (2기)",
     "song": "좋아? 싫어!? 좋아!!! (スキ? キライ!? スキ!!!)",
@@ -3494,7 +3470,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 150,
+    "index": 149,
     "id": "ZGM90Bo3zH0",
     "anime": "슈타인즈 게이트",
     "song": "Hacking to the Gate",
@@ -3515,7 +3491,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 151,
+    "index": 150,
     "id": "TciQvQFTzHo",
     "anime": "블랙 클로버",
     "song": "가무샤라 (ガムシャラ)",
@@ -3537,7 +3513,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 152,
+    "index": 151,
     "id": "Isb7Q4jEA04",
     "anime": "나의 히어로 아카데미아 4기",
     "song": "폴라리스 (ポラリス)",
@@ -3562,7 +3538,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 153,
+    "index": 152,
     "id": "9FYC8JJ2JQ0",
     "anime": "토라도라!",
     "song": "바닐라 솔트 (バニラソルト)",
@@ -3584,7 +3560,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 154,
+    "index": 153,
     "id": "3SqhXiimlrg",
     "anime": "헌터×헌터 (2011)",
     "song": "departure!",
@@ -3609,7 +3585,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 155,
+    "index": 154,
     "id": "5CSNv9MNEC4",
     "anime": "케이온! (K-ON!)",
     "song": "Don't say \"lazy\"",
@@ -3631,7 +3607,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 156,
+    "index": 155,
     "id": "CXDUXjsU5ao",
     "anime": "바케모노가타리 (모노가타리 시리즈)",
     "song": "staple stable",
@@ -3654,7 +3630,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 157,
+    "index": 156,
     "id": "bkTkKRAYYrY",
     "anime": "제로의 사역마",
     "song": "진실된 마음 (ホントノキモチ)",
@@ -3678,7 +3654,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 158,
+    "index": 157,
     "id": "GBw41SyS4Ag",
     "anime": "Kanon (카논)",
     "song": "Last regrets",
@@ -3699,7 +3675,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 159,
+    "index": 158,
     "id": "2kBD6ZueXNo",
     "anime": "Charlotte (샤를로트)",
     "song": "타 떨어지지 않는 날개 (灼け落ちない翼)",
@@ -3723,7 +3699,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 160,
+    "index": 159,
     "id": "LVh_hUxm-0A",
     "anime": "토라도라!",
     "song": "silky heart",
@@ -3743,7 +3719,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 161,
+    "index": 160,
     "id": "fCLtFJEh3Kk",
     "anime": "카린 증혈기",
     "song": "scarlet",
@@ -3764,7 +3740,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 162,
+    "index": 161,
     "id": "ylPEBnmRRxQ",
     "anime": "토라도라!",
     "song": "프레파라드 (プレパレード)",
@@ -3787,7 +3763,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 163,
+    "index": 162,
     "id": "jss6j9yUWxs",
     "anime": "제로의 사역마 F (4기)",
     "song": "I'LL BE THERE FOR YOU",
@@ -3810,7 +3786,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 164,
+    "index": 163,
     "id": "psFoGdvR_Ig",
     "anime": "세토의 신부",
     "song": "Romantic summer",
@@ -3831,7 +3807,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 165,
+    "index": 164,
     "id": "bqpEAIVqT6M",
     "anime": "SHUFFLE! (셔플!)",
     "song": "YOU",
@@ -3850,7 +3826,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 166,
+    "index": 165,
     "id": "eW5FbLpZR7o",
     "anime": "아하렌 양은 알 수가 없어",
     "song": "떨어질 수 없는 거리 (はなれない距離)",
@@ -3874,7 +3850,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 167,
+    "index": 166,
     "id": "D2Ijcl2EEXE",
     "anime": "이과가 사랑에 빠졌기에 증명해보았다 r=1-sinθ (2기)",
     "song": "Love-Evidence",
@@ -3897,7 +3873,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 168,
+    "index": 167,
     "id": "uB7tXHq3UW8",
     "anime": "제로의 사역마 ~삼미희의 윤무~ (3기)",
     "song": "YOU'RE THE ONE",
@@ -3920,7 +3896,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 169,
+    "index": 168,
     "id": "GXvK_kKZBLs",
     "anime": "이게 나의 주인님",
     "song": "TRUST",
@@ -3940,7 +3916,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 170,
+    "index": 169,
     "id": "Klxz9U5niCc",
     "anime": "학생회의 일존",
     "song": "Treasure",
@@ -3961,7 +3937,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 171,
+    "index": 170,
     "id": "SgvsWrPvbsY",
     "anime": "마리아†홀릭",
     "song": "HANAJI",
@@ -3983,7 +3959,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 172,
+    "index": 171,
     "id": "9DVkFHg2XGo",
     "anime": "제로의 사역마 ~쌍월의 기사~ (2기)",
     "song": "I SAY YES",
@@ -4005,7 +3981,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 173,
+    "index": 172,
     "id": "ROxkJoIhr6o",
     "anime": "사쿠라장의 애완 그녀",
     "song": "DAYS of DASH",
@@ -4026,7 +4002,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 174,
+    "index": 173,
     "id": "-raVWfwztas",
     "anime": "쓰르라미 울 적에",
     "song": "you",
@@ -4048,7 +4024,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 175,
+    "index": 174,
     "id": "XxJjlG0rbdc",
     "anime": "제로의 사역마",
     "song": "First Kiss",
@@ -4070,7 +4046,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 176,
+    "index": 175,
     "id": "0Dv2swwcSSk",
     "anime": "니세코이: (2기)",
     "song": "Rally Go Round",
@@ -4090,7 +4066,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 177,
+    "index": 176,
     "id": "0UBgYLjTERs",
     "anime": "쵸비츠",
     "song": "Let Me Be With You",
@@ -4109,7 +4085,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 178,
+    "index": 177,
     "id": "s2bECQLBPdg",
     "anime": "토라도라!",
     "song": "오렌지 (オレンジ)",
@@ -4130,7 +4106,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 179,
+    "index": 178,
     "id": "weWIUylAq0s",
     "anime": "마크로스 프론티어",
     "song": "성간비행 (星間飛行)",
@@ -4156,7 +4132,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 180,
+    "index": 179,
     "id": "L-MVk5I6wjo",
     "anime": "이과가 사랑에 빠졌기에 증명해보았다",
     "song": "튜링 러브 (チューリングラブ)",
@@ -4180,7 +4156,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 181,
+    "index": 180,
     "id": "wfCcs0vLysk",
     "anime": "불꽃 소방대",
     "song": "인페르노 (インフェルノ)",
@@ -4203,7 +4179,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 182,
+    "index": 181,
     "id": "hgFPAJNuVhM",
     "anime": "슈타인즈 게이트 제로 (0)",
     "song": "파티마 (ファティマ)",
@@ -4228,7 +4204,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 183,
+    "index": 182,
     "id": "14FOPsSCIPs",
     "anime": "니세모노가타리 (모노가타리 시리즈)",
     "song": "백금 디스코 (白金ディスコ / Platinum Disco)",
@@ -4255,7 +4231,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 184,
+    "index": 183,
     "id": "7wkj5NCSzbU",
     "anime": "니세코이",
     "song": "CLICK",
@@ -4273,7 +4249,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 185,
+    "index": 184,
     "id": "CbH2F0kXgTY",
     "anime": "스파이 패밀리 (SPY×FAMILY)",
     "song": "믹스 너츠 (ミックスナッツ / Mixed Nuts)",
@@ -4300,7 +4276,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 186,
+    "index": 185,
     "id": "oH25LwzUYTU",
     "anime": "PSYCHO-PASS (사이코패스)",
     "song": "이름 없는 괴물 (名前のない怪物)",
@@ -4325,7 +4301,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 187,
+    "index": 186,
     "id": "maKok2RItxM",
     "anime": "코바야시네 메이드래곤",
     "song": "푸른 하늘의 랩소디 (青空のラプソディ)",
@@ -4349,7 +4325,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 188,
+    "index": 187,
     "id": "VcwzDxqzpo0",
     "anime": "사쿠라장의 애완 그녀",
     "song": "네가 꿈을 데려왔어 (君が夢を連れてきた)",
@@ -4372,7 +4348,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 189,
+    "index": 188,
     "id": "0VpGoDp3FCE",
     "anime": "바케모노가타리 (모노가타리 시리즈)",
     "song": "네가 모르는 이야기 (君の知らない物語)",
@@ -4399,7 +4375,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 190,
+    "index": 189,
     "id": "ADIP3Um32Gc",
     "anime": "마법소녀 마도카☆마기카",
     "song": "커넥트 (コネクト / Connect)",
@@ -4423,7 +4399,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 191,
+    "index": 190,
     "id": "XfjOSXQm5Eo",
     "anime": "내 여동생이 이렇게 귀여울 리가 없어",
     "song": "irony",
@@ -4445,7 +4421,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 192,
+    "index": 191,
     "id": "6S1Ql39yAtQ",
     "anime": "BTOOOM! (브툼!)",
     "song": "No pain, No game",
@@ -4467,7 +4443,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 193,
+    "index": 192,
     "id": "kJ04dMmimn8",
     "anime": "노 게임 노 라이프",
     "song": "This game",
@@ -4489,7 +4465,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 194,
+    "index": 193,
     "id": "al6Z7Z_fN-k",
     "anime": "Angel Beats! (엔젤 비트!)",
     "song": "My Soul, Your Beats!",
@@ -4512,7 +4488,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 195,
+    "index": 194,
     "id": "tgcmRQcQDdA",
     "anime": "벨제붑 아가씨의 뜻대로.",
     "song": "핑크 레모네이드 (ピンクレモネード)",
@@ -4537,7 +4513,7 @@ window.ANIME_SONGS = [
     ]
   },
   {
-    "index": 196,
+    "index": 195,
     "id": "_NbjKXEbde4",
     "anime": "월간순정 노자키 군",
     "song": "네가 아니면 안 될 것 같아 (君じゃなきゃダメみたい)",
