@@ -59,6 +59,7 @@
   const scoreDisplay = $("scoreDisplay");
   const comboDisplay = $("comboDisplay");
 
+  const videoStage = document.querySelector(".video-stage");
   const stageCover = $("stageCover");
   const vinylDisc = $("vinylDisc");
   const adLoaderRing = $("adLoaderRing");
@@ -274,8 +275,8 @@
     if (state.player || !state.ytReady) return;
     state.player = new YT.Player("ytPlayer", {
       host: "https://www.youtube-nocookie.com",
-      width: "100%",
-      height: "100%",
+      width: "0",
+      height: "0",
       videoId: state.pendingVideoId || SONGS[0]?.id || "",
       playerVars: {
         autoplay: 0,
@@ -285,6 +286,7 @@
         rel: 0,
         modestbranding: 1,
         playsinline: 1,
+        start: 0.5,
         origin: window.location.origin,
       },
       events: {
@@ -519,6 +521,7 @@
 
     // Reset Cover & Hints & UI
     renderLyricCard(song, false);
+    if (videoStage) videoStage.classList.add("yt-hidden");
     stageCover.classList.remove("revealed", "peek");
     setLoadingUi("노래를 불러오는 중...", false);
     startAdWatcher();
@@ -545,7 +548,7 @@
     if (state.startPos === "random") {
       return Math.floor(30 + Math.random() * 30);
     }
-    return 0;
+    return 0.5;
   }
 
   function loadCurrentSong() {
@@ -590,6 +593,7 @@
       hintBox.appendChild(line);
     } else if (level === 3) {
       hint3Btn.disabled = true;
+      if (videoStage) videoStage.classList.remove("yt-hidden");
       stageCover.classList.add("peek");
       const line = document.createElement("div");
       line.innerHTML = `<strong>영상 힌트:</strong> 화면 블러를 살짝 걷어냈습니다!`;
@@ -684,6 +688,7 @@
 
   function showReveal(song, isHit, badgeText) {
     renderLyricCard(song, true);
+    if (videoStage) videoStage.classList.remove("yt-hidden");
     stageCover.classList.add("revealed");
     answerInput.disabled = true;
     submitBtn.disabled = true;
