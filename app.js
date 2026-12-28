@@ -57,6 +57,8 @@
   const comboDisplay = $("comboDisplay");
 
   const stageCover = $("stageCover");
+  const adSkipOverlay = $("adSkipOverlay");
+  const adSkipToggleBtn = $("adSkipToggleBtn");
   const vinylDisc = $("vinylDisc");
   const eqBars = $("eqBars");
   const playerStatusText = $("playerStatusText");
@@ -430,6 +432,7 @@
     comboDisplay.textContent = state.combo;
 
     // Reset Cover & Hints & UI
+    setAdSkipMode(false);
     renderLyricCard(song, false);
     stageCover.classList.remove("revealed", "peek");
     vinylDisc.classList.remove("spinning");
@@ -596,6 +599,7 @@
   });
 
   function showReveal(song, isHit, badgeText) {
+    setAdSkipMode(false);
     renderLyricCard(song, true);
     stageCover.classList.add("revealed");
     answerInput.disabled = true;
@@ -637,6 +641,24 @@
       goNextRound();
     }
   });
+
+  // ---------- Ad Skip Cutout Toggle ----------
+  let adSkipOpen = false;
+  function setAdSkipMode(open) {
+    adSkipOpen = Boolean(open) && !state.roundEnded;
+    if (!adSkipOverlay || !adSkipToggleBtn) return;
+    adSkipOverlay.classList.toggle("hidden", !adSkipOpen);
+    stageCover.classList.toggle("hidden", adSkipOpen);
+    adSkipToggleBtn.classList.toggle("active", adSkipOpen);
+    adSkipToggleBtn.textContent = adSkipOpen ? "🔒 커버 다시 닫기" : "⏭ 광고 스킵 열기";
+  }
+
+  if (adSkipToggleBtn) {
+    adSkipToggleBtn.addEventListener("click", () => {
+      if (state.roundEnded) return;
+      setAdSkipMode(!adSkipOpen);
+    });
+  }
 
   // ---------- Audio Controls ----------
   playPauseBtn.addEventListener("click", () => {
