@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>애니 플리 노래 맞추기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="top-bar">
+      <button id="logoBtn" class="logo-btn" title="처음 화면으로">
+        <span class="logo-icon">♪</span>
+        <span class="logo-text">애니 플리 <strong>퀴즈</strong></span>
+      </button>
+      <div class="top-actions">
+        <span id="bestScoreBadge" class="pill-badge">최고 점수 0</span>
+        <button id="openListBtn" class="ghost-btn">곡 목록 (196)</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <main id="startScreen" class="screen active">
+      <section class="hero-card glass">
+        <div class="hero-badge">YouTube 플레이리스트 기반 · 총 <span id="totalSongCount">196</span>곡</div>
+        <h1 class="hero-title">애니 &amp; 노래 맞추기</h1>
+        <p class="hero-sub">
+          음악을 듣고 <strong>애니 제목</strong> 또는 <strong>노래 제목</strong>을 맞혀보세요!<br />
+          한국어 제목, 줄임말, 원제(영어/일본어) 모두 정답으로 인정됩니다.
+        </p>
+
+        <div class="settings-grid">
+          <div class="setting-group">
+            <label class="setting-label">난이도 / 정답 모드</label>
+            <div class="seg-group" id="modeGroup">
+              <button class="seg-btn active" data-value="both">애니 · 노래 모두</button>
+              <button class="seg-btn" data-value="anime">애니 이름만</button>
+              <button class="seg-btn" data-value="song">노래 제목만</button>
+              <button class="seg-btn hard-mode-btn" data-value="lyrics">🔥 가사 맞히기 <span class="hard-pill">상위</span></button>
+            </div>
+            <p id="modeHintText" class="mode-hint-text hidden">
+              🔥 <strong>상위 난이도 (점수 1.5×)</strong> — 엄선된 <span id="lyricsCountText">40</span>곡의 대표 가사 빈칸을 맞혀보세요! 일본어 원문, 한국어 발음, 뜻 모두 정답으로 인정됩니다.
+            </p>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">문제 수</label>
+            <div class="seg-group" id="countGroup">
+              <button class="seg-btn" data-value="10">10곡</button>
+              <button class="seg-btn active" data-value="20">20곡</button>
+              <button class="seg-btn" data-value="30">30곡</button>
+              <button class="seg-btn" data-value="50">50곡</button>
+              <button class="seg-btn" data-value="all">전체</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">재생 시작 위치</label>
+            <div class="seg-group" id="startPosGroup">
+              <button class="seg-btn active" data-value="start">처음부터 (0초)</button>
+              <button class="seg-btn" data-value="random">랜덤 구간 (30~60초)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-cta-row">
+          <button id="startGameBtn" class="primary-btn large">
+            <span>게임 시작하기</span>
+            <span class="arrow">→</span>
+          </button>
+          <a class="ghost-btn" href="https://www.youtube.com/playlist?list=PLErBRQ4DnpkTclv3DzZ2jRKBNHsDuxgUY" target="_blank" rel="noopener">
+            원본 플레이리스트 ↗
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- GAME SCREEN -->
+    <main id="gameScreen" class="screen">
+      <div class="hud-bar glass">
+        <div class="hud-progress-wrap">
+          <div class="hud-meta">
+            <span id="roundLabel" class="hud-round">1 / 20</span>
+            <span id="modeBadge" class="mini-tag">애니 · 노래 모두</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <div class="stat-box">
+            <span class="stat-label">점수</span>
+            <strong id="scoreDisplay">0</strong>
+          </div>
+          <div class="stat-box combo-box">
+            <span class="stat-label">콤보</span>
+            <strong id="comboDisplay">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <section class="stage-card glass">
+        <div class="video-stage">
+          <div id="ytPlayer"></div>
+
+          <!-- Hidden cover during guessing -->
+          <div id="stageCover" class="stage-cover">
+            <div class="vinyl-disc" id="vinylDisc">
+              <div class="vinyl-inner">♪</div>
+            </div>
+            <div class="eq-bars" id="eqBars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p id="playerStatusText" class="player-status">노래를 불러오는 중...</p>
+          </div>
+        </div>
+
+        <!-- Audio Control Strip -->
+        <div class="controls-bar">
+          <div class="ctrl-left">
+            <button id="playPauseBtn" class="ctrl-btn" title="재생 / 일시정지">⏸ 일시정지</button>
+            <button id="restartBtn" class="ctrl-btn" title="처음부터 다시 듣기">↺ 다시</button>
+            <button id="jumpBtn" class="ctrl-btn" title="15초 앞으로">+15초</button>
+          </div>
+          <div class="ctrl-right">
+            <span class="vol-icon">🔊</span>
+            <input id="volumeSlider" type="range" min="0" max="100" value="70" aria-label="볼륨" />
+          </div>
+        </div>
+
+        <!-- Lyric Prompt Card (Hard Mode Only) -->
+        <div id="lyricPromptCard" class="lyric-card hidden">
+          <div class="lyric-card-top">
+            <span class="hard-badge">🔥 상위 난이도 · 가사 빈칸 맞히기</span>
+            <span class="lyric-sub-tip">발음 · 뜻 · 일본어 원문 모두 인정</span>
+          </div>
+          <p id="lyricJpLine" class="lyric-jp"></p>
+          <p id="lyricReadingLine" class="lyric-reading"></p>
+          <p id="lyricTransLine" class="lyric-trans hidden"></p>
+        </div>
+
+        <!-- Hint Area -->
+        <div class="hint-row">
+          <button id="hint1Btn" class="hint-btn" data-hint="1">힌트 1 · 가수 / 구분</button>
+          <button id="hint2Btn" class="hint-btn" data-hint="2">힌트 2 · 초성 보기</button>
+          <button id="hint3Btn" class="hint-btn" data-hint="3">힌트 3 · 영상 살짝 보기</button>
+        </div>
+        <div id="hintBox" class="hint-box hidden"></div>
+
+        <!-- Answer Form -->
+        <form id="answerForm" class="answer-form" autocomplete="off">
+          <input
+            id="answerInput"
+            type="text"
+            class="answer-input"
+            placeholder="애니 이름 또는 노래 제목을 입력하세요... (Enter)"
+            spellcheck="false"
+          />
+          <button type="submit" id="submitBtn" class="primary-btn">제출</button>
+          <button type="button" id="giveUpBtn" class="danger-ghost-btn">정답 보기</button>
+        </form>
+
+        <div id="feedbackBanner" class="feedback-banner hidden"></div>
+
+        <!-- Reveal Card -->
+        <div id="revealPanel" class="reveal-panel hidden">
+          <div class="reveal-info">
+            <div class="reveal-badges">
+              <span id="revealMatchBadge" class="match-badge"></span>
+              <span id="revealTagBadge" class="mini-tag"></span>
+            </div>
+            <h2 id="revealAnime" class="reveal-anime"></h2>
+            <p id="revealSong" class="reveal-song"></p>
+            <p id="revealArtist" class="reveal-artist"></p>
+          </div>
+          <div class="reveal-actions">
+            <a id="revealYtLink" class="ghost-btn" href="#" target="_blank" rel="noopener">YouTube ↗</a>
+            <button id="nextBtn" class="primary-btn">다음 곡 (Enter) →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RESULT SCREEN -->
+    <main id="resultScreen" class="screen">
+      <section class="result-card glass">
+        <div class="hero-badge">퀴즈 완료!</div>
+        <h1 class="result-title" id="resultTitle">수고하셨습니다!</h1>
+
+        <div class="result-stats-grid">
+          <div class="r-stat">
+            <span>최종 점수</span>
+            <strong id="finalScore">0</strong>
+          </div>
+          <div class="r-stat">
+            <span>정답률</span>
+            <strong id="finalAccuracy">0%</strong>
+          </div>
+          <div class="r-stat">
+            <span>정답 수</span>
+            <strong id="finalCorrect">0 / 0</strong>
+          </div>
+          <div class="r-stat">
+            <span>최고 콤보</span>
+            <strong id="finalCombo">0</strong>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="playAgainBtn" class="primary-btn">같은 설정으로 다시 하기</button>
+          <button id="retryWrongBtn" class="ghost-btn hidden">틀린 곡만 다시 풀기</button>
+          <button id="backHomeBtn" class="ghost-btn">설정으로 돌아가기</button>
+        </div>
+
+        <h3 class="review-heading">출제 곡 복습</h3>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PLAYLIST MODAL -->
+  <div id="listModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h2>수록곡 목록 (<span id="modalCount">196</span>곡)</h2>
+        <button id="closeListBtn" class="ghost-btn">닫기 ✕</button>
+      </div>
+      <input id="searchInput" type="text" class="search-input" placeholder="애니 이름, 노래 제목, 가수로 검색..." />
+      <div id="songListContainer" class="song-list-container"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="songs.js"></script>
+  <script src="lyrics.js"></script>
+  <script src="app.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
