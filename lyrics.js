@@ -67,17 +67,6 @@ window.ANIME_LYRICS = [
     answers: ["higher", "하이어", "더 높이", "높이", "더높이"]
   },
   {
-    songId: "2PQooRUM3KU",
-    before: "Shining Justice 芽生えて Brand-new Bed Town 交差する",
-    after: "",
-    readingBefore: "샤이닝 저스티스 메바에테 브랜뉴 베드 타운 코사스루",
-    readingAfter: "",
-    translationBefore: "Shining Justice 싹트고 Brand-new Bed Town 교차하는",
-    translationAfter: "",
-    answerDisplay: "息吹 (이부키 / 숨결)",
-    answers: ["息吹", "いぶき", "이부키", "숨결", "ibuki"]
-  },
-  {
     songId: "5ST_9ICJgfw",
     before: "見上げた夜空の星たちの",
     after: " 古の思い願いが時代を超え",
