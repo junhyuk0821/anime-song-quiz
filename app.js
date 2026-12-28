@@ -310,8 +310,8 @@
     });
   }
 
-  function detectAdPlaying() {
-    if (!state.player) return false;
+  function detectAdOrLoading() {
+    if (!state.player) return true;
     const song = state.queue[state.currentIndex];
     if (!song) return false;
     try {
@@ -319,8 +319,11 @@
       const currentVid = vd && vd.video_id ? vd.video_id : "";
       if (currentVid && currentVid !== song.id) return true;
       const dur = typeof state.player.getDuration === "function" ? state.player.getDuration() : 0;
-      if (!currentVid && dur > 0 && dur < 40) return true;
-    } catch (_) {}
+      // Pre-roll ads are typically 5s~60s (or report 0 during transition), while anime OP/EDs are 75s+
+      if (!dur || dur < 65) return true;
+    } catch (_) {
+      return true;
+    }
     return false;
   }
 
@@ -346,20 +349,20 @@
         ? state.player.getPlayerState()
         : -1;
 
-    const isAd = detectAdPlaying();
-    state.isAdPlaying = isAd;
+    const isAdOrNotReady = detectAdOrLoading();
+    state.isAdPlaying = isAdOrNotReady;
 
-    if (isAd) {
+    if (isAdOrNotReady) {
       if (!state.mutedForAd && typeof state.player.mute === "function") {
         state.player.mute();
         state.mutedForAd = true;
       }
       state.isPlaying = false;
-      setLoadingUi("노래를 불러오는 중... (광고 음소거 대기 중)", true);
+      setLoadingUi("로딩 중...", true);
       return;
     }
 
-    // Not an ad: restore sound if we muted it for an ad
+    // Real song confirmed (duration >= 65s & matching video_id): restore sound
     if (state.mutedForAd && typeof state.player.unMute === "function") {
       state.player.unMute();
       state.player.setVolume(Number(volumeSlider.value));
@@ -381,7 +384,7 @@
       playPauseBtn.textContent = "▶ 재생";
       playerStatusText.textContent = "일시정지됨";
     } else if (pState === YT.PlayerState.BUFFERING || pState === YT.PlayerState.UNSTARTED) {
-      setLoadingUi("노래를 불러오는 중...", false);
+      setLoadingUi("로딩 중...", false);
     } else if (pState === YT.PlayerState.ENDED) {
       state.isPlaying = false;
       clearLoadingUi();
@@ -397,7 +400,7 @@
     state.adWatchTimer = setInterval(() => {
       if (!gameScreen.classList.contains("active")) return;
       checkAdAndSyncUi();
-    }, 300);
+    }, 150);
   }
 
   function stopAdWatcher() {
@@ -558,6 +561,12 @@
       createPlayer();
       return;
     }
+    // Mute first before loading so any pre-roll ad starts completely silent
+    if (typeof state.player.mute === "function") {
+      state.player.mute();
+      state.mutedForAd = true;
+    }
+    setLoadingUi("로딩 중...", true);
     const startSeconds = getStartSeconds();
     state.player.loadVideoById({ videoId: song.id, startSeconds });
   }
