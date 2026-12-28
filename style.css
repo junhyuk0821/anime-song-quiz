@@ -526,6 +526,17 @@ body {
   display: block;
 }
 
+.video-stage.yt-hidden #ytPlayer,
+.video-stage.yt-hidden iframe {
+  position: absolute;
+  width: 0 !important;
+  height: 0 !important;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .stage-cover {
   position: absolute;
   inset: 0;
