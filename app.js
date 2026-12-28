@@ -273,12 +273,15 @@
   function createPlayer() {
     if (state.player || !state.ytReady) return;
     state.player = new YT.Player("ytPlayer", {
+      host: "https://www.youtube-nocookie.com",
       width: "100%",
       height: "100%",
       videoId: state.pendingVideoId || SONGS[0]?.id || "",
       playerVars: {
         autoplay: 0,
         controls: 1,
+        fs: 0,
+        disablekb: 1,
         rel: 0,
         modestbranding: 1,
         playsinline: 1,
