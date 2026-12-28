@@ -120,6 +120,15 @@
             </div>
             <p id="playerStatusText" class="player-status">노래를 불러오는 중...</p>
           </div>
+
+          <!-- Spoiler-safe Ad Skip Cutout Overlay (reveals only bottom-right Skip Ad button) -->
+          <div id="adSkipOverlay" class="ad-skip-overlay hidden">
+            <div class="ad-shield ad-shield-top">
+              <span class="ad-shield-msg">🛡️ 제목 스포일러 차단 중 · 우측 하단에서 광고 건너뛰기를 누르세요</span>
+            </div>
+            <div class="ad-shield ad-shield-bl"></div>
+            <div class="ad-cutout-frame" aria-hidden="true"></div>
+          </div>
         </div>
 
         <!-- Audio Control Strip -->
@@ -128,6 +137,7 @@
             <button id="playPauseBtn" class="ctrl-btn" title="재생 / 일시정지">⏸ 일시정지</button>
             <button id="restartBtn" class="ctrl-btn" title="처음부터 다시 듣기">↺ 다시</button>
             <button id="jumpBtn" class="ctrl-btn" title="15초 앞으로">+15초</button>
+            <button id="adSkipToggleBtn" class="ctrl-btn ad-skip-btn" title="제목은 가린 채 우측 하단 광고 건너뛰기 버튼만 엽니다">⏭ 광고 스킵 열기</button>
           </div>
           <div class="ctrl-right">
             <span class="vol-icon">🔊</span>
