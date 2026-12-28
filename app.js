@@ -27,6 +27,9 @@
     ytReady: false,
     player: null,
     isPlaying: false,
+    isAdPlaying: false,
+    mutedForAd: false,
+    adWatchTimer: null,
     pendingVideoId: null,
     brokenIds: new Set(),
     bestScore: Number(localStorage.getItem("anime_quiz_best_score") || 0),
@@ -58,6 +61,7 @@
 
   const stageCover = $("stageCover");
   const vinylDisc = $("vinylDisc");
+  const adLoaderRing = $("adLoaderRing");
   const eqBars = $("eqBars");
   const playerStatusText = $("playerStatusText");
 
@@ -288,27 +292,7 @@
           }
         },
         onStateChange: (event) => {
-          if (event.data === YT.PlayerState.PLAYING) {
-            state.isPlaying = true;
-            vinylDisc.classList.add("spinning");
-            eqBars.classList.add("playing");
-            playPauseBtn.textContent = "⏸ 일시정지";
-            playerStatusText.textContent = "노래가 재생 중입니다... 🎧";
-          } else if (event.data === YT.PlayerState.PAUSED) {
-            state.isPlaying = false;
-            vinylDisc.classList.remove("spinning");
-            eqBars.classList.remove("playing");
-            playPauseBtn.textContent = "▶ 재생";
-            playerStatusText.textContent = "일시정지됨";
-          } else if (event.data === YT.PlayerState.BUFFERING) {
-            playerStatusText.textContent = "버퍼링 중...";
-          } else if (event.data === YT.PlayerState.ENDED) {
-            state.isPlaying = false;
-            vinylDisc.classList.remove("spinning");
-            eqBars.classList.remove("playing");
-            playPauseBtn.textContent = "▶ 다시 재생";
-            playerStatusText.textContent = "재생 완료 — 다시 듣기 버튼을 눌러보세요";
-          }
+          checkAdAndSyncUi(event.data);
         },
         onError: (event) => {
           const cur = state.queue[state.currentIndex];
@@ -319,6 +303,107 @@
         },
       },
     });
+  }
+
+  function detectAdPlaying() {
+    if (!state.player) return false;
+    const song = state.queue[state.currentIndex];
+    if (!song) return false;
+    try {
+      const vd = typeof state.player.getVideoData === "function" ? state.player.getVideoData() : null;
+      const currentVid = vd && vd.video_id ? vd.video_id : "";
+      if (currentVid && currentVid !== song.id) return true;
+      const dur = typeof state.player.getDuration === "function" ? state.player.getDuration() : 0;
+      if (!currentVid && dur > 0 && dur < 40) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function setLoadingUi(text, isAd = false) {
+    vinylDisc.classList.remove("spinning");
+    eqBars.classList.remove("playing");
+    if (adLoaderRing) adLoaderRing.classList.remove("hidden");
+    playerStatusText.textContent = text;
+    playerStatusText.classList.toggle("loading-ad", isAd);
+  }
+
+  function clearLoadingUi() {
+    if (adLoaderRing) adLoaderRing.classList.add("hidden");
+    playerStatusText.classList.remove("loading-ad");
+  }
+
+  function checkAdAndSyncUi(forcedState = null) {
+    if (!state.player) return;
+    const pState =
+      forcedState !== null
+        ? forcedState
+        : typeof state.player.getPlayerState === "function"
+        ? state.player.getPlayerState()
+        : -1;
+
+    const isAd = detectAdPlaying();
+    state.isAdPlaying = isAd;
+
+    if (isAd) {
+      if (!state.mutedForAd && typeof state.player.mute === "function") {
+        state.player.mute();
+        state.mutedForAd = true;
+      }
+      state.isPlaying = false;
+      setLoadingUi("노래를 불러오는 중... (광고 음소거 대기 중)", true);
+      return;
+    }
+
+    // Not an ad: restore sound if we muted it for an ad
+    if (state.mutedForAd && typeof state.player.unMute === "function") {
+      state.player.unMute();
+      state.player.setVolume(Number(volumeSlider.value));
+      state.mutedForAd = false;
+    }
+
+    if (pState === YT.PlayerState.PLAYING) {
+      state.isPlaying = true;
+      clearLoadingUi();
+      vinylDisc.classList.add("spinning");
+      eqBars.classList.add("playing");
+      playPauseBtn.textContent = "⏸ 일시정지";
+      playerStatusText.textContent = "노래가 재생 중입니다... 🎧";
+    } else if (pState === YT.PlayerState.PAUSED) {
+      state.isPlaying = false;
+      clearLoadingUi();
+      vinylDisc.classList.remove("spinning");
+      eqBars.classList.remove("playing");
+      playPauseBtn.textContent = "▶ 재생";
+      playerStatusText.textContent = "일시정지됨";
+    } else if (pState === YT.PlayerState.BUFFERING || pState === YT.PlayerState.UNSTARTED) {
+      setLoadingUi("노래를 불러오는 중...", false);
+    } else if (pState === YT.PlayerState.ENDED) {
+      state.isPlaying = false;
+      clearLoadingUi();
+      vinylDisc.classList.remove("spinning");
+      eqBars.classList.remove("playing");
+      playPauseBtn.textContent = "▶ 다시 재생";
+      playerStatusText.textContent = "재생 완료 — 다시 듣기 버튼을 눌러보세요";
+    }
+  }
+
+  function startAdWatcher() {
+    stopAdWatcher();
+    state.adWatchTimer = setInterval(() => {
+      if (!gameScreen.classList.contains("active")) return;
+      checkAdAndSyncUi();
+    }, 300);
+  }
+
+  function stopAdWatcher() {
+    if (state.adWatchTimer) {
+      clearInterval(state.adWatchTimer);
+      state.adWatchTimer = null;
+    }
+    if (state.mutedForAd && state.player && typeof state.player.unMute === "function") {
+      state.player.unMute();
+      state.mutedForAd = false;
+    }
   }
 
   function replaceBrokenSong() {
@@ -432,9 +517,8 @@
     // Reset Cover & Hints & UI
     renderLyricCard(song, false);
     stageCover.classList.remove("revealed", "peek");
-    vinylDisc.classList.remove("spinning");
-    eqBars.classList.remove("playing");
-    playerStatusText.textContent = "노래를 불러오는 중...";
+    setLoadingUi("노래를 불러오는 중...", false);
+    startAdWatcher();
 
     [hint1Btn, hint2Btn, hint3Btn].forEach((b) => (b.disabled = false));
     hintBox.innerHTML = "";
@@ -669,6 +753,7 @@
 
   // ---------- Finish & Results ----------
   function finishGame() {
+    stopAdWatcher();
     if (state.player && typeof state.player.stopVideo === "function") {
       state.player.stopVideo();
     }
@@ -726,10 +811,12 @@
   startGameBtn.addEventListener("click", () => startGame());
   playAgainBtn.addEventListener("click", () => startGame());
   backHomeBtn.addEventListener("click", () => {
+    stopAdWatcher();
     if (state.player && typeof state.player.stopVideo === "function") state.player.stopVideo();
     showScreen(startScreen);
   });
   logoBtn.addEventListener("click", () => {
+    stopAdWatcher();
     if (state.player && typeof state.player.stopVideo === "function") state.player.stopVideo();
     showScreen(startScreen);
   });
